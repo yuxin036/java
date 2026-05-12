@@ -164,15 +164,20 @@ def main_home_page():
     st.markdown('<div class="section-header">🏠 專屬療癒小屋</div>', unsafe_allow_html=True)
     st.markdown(f"### 💰 目前金幣：{st.session_state.user['coins']} 枚")
     
-    # 顯示空間
-    st.markdown('<div class="profile-container" style="max-width: 800px; min-height: 300px; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; background-color: #E3F2FD;">', unsafe_allow_html=True)
+    # 修改了此區域的樣式以適應圖片顯示：移除了 min-height, 背景色，並將 padding 設為 0
+    # 外部容器樣式 (profile-container) 保持不變，提供了邊框和陰影效果
+    st.markdown('<div class="profile-container" style="max-width: 800px; padding: 0;">', unsafe_allow_html=True)
     
-    if not st.session_state.user['equipped']:
-        st.markdown("<p style='color: #1E88E5; font-size: 20px; font-weight: bold;'>空間空空如也，去商城買點東西吧！</p>", unsafe_allow_html=True)
+    # 圖片路徑
+    avatar_path = "assets/人物.png"
+    
+    if os.path.exists(avatar_path):
+        # 顯示圖片，並設定 use_container_width=True 填充容器
+        st.image(avatar_path, use_container_width=True)
     else:
-        for item in st.session_state.user['equipped']:
-            st.markdown(f"<div style='font-size: 60px; background: white; padding: 10px; border-radius: 10px; border: 2px solid #1E88E5; box-shadow: 4px 4px 0px #BBDEFB;'>{item}</div>", unsafe_allow_html=True)
-            
+        # 如果檔案不存在，顯示錯誤訊息
+        st.error(f"找不到圖片檔案：{avatar_path}。請確認檔案已放置在 `assets/` 目錄中。")
+                
     st.markdown('</div>', unsafe_allow_html=True)
 
 def store_page():
