@@ -81,9 +81,22 @@ if 'user' not in st.session_state:
 # --- 4. 側邊欄 ---
 with st.sidebar:
     st.markdown("### 🎮 運動選單")
-    choice = st.radio("前往分頁", ["個人頁面", "運動紀錄"])
+    choice = st.radio("前往分頁", ["個人頁面", "運動紀錄", "活力健身"])
 
 # --- 5. 分頁邏輯 ---
+
+@st.dialog("影片播放器")
+def play_video(part):
+    st.write(f"正在播放 **{part}** 的推薦健身影片：")
+    # 以下為示範用的 YouTube 影片連結，你可以自行替換為你們找到的最佳影片
+    video_urls = {
+        "胸部": "https://www.youtube.com/watch?v=rT7DgCr-3pg",
+        "背部": "https://www.youtube.com/watch?v=12xHxUnBEiI",
+        "腿部": "https://www.youtube.com/watch?v=RjexvOAsVtI",
+        "核心": "https://www.youtube.com/watch?v=dJlFmxiL11s"
+    }
+    url = video_urls.get(part, "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+    st.video(url)
 
 if choice == "個人頁面":
     st.markdown('<div class="section-header">個人檔案</div>', unsafe_allow_html=True)
@@ -215,3 +228,17 @@ elif choice == "運動紀錄":
     ).properties(height=400).configure_legend(labelFontSize=20, titleFontSize=22, symbolSize=100)
 
     st.altair_chart(line_chart, use_container_width=True)
+
+elif choice == "活力健身":
+    st.markdown('<div class="section-header">活力健身</div>', unsafe_allow_html=True)
+    
+    st.markdown('<div class="profile-container" style="max-width: 800px;">', unsafe_allow_html=True)
+    st.markdown("### 🏋️ 選擇你想鍛鍊的部位")
+    st.write("點擊下方部位，即可開啟專屬的健身影片教學！")
+    
+    body_parts = ["胸部", "背部", "腿部", "核心"]
+    cols = st.columns(len(body_parts))
+    for i, part in enumerate(body_parts):
+        if cols[i].button(f"💪 {part}", use_container_width=True):
+            play_video(part)
+    st.markdown('</div>', unsafe_allow_html=True)
