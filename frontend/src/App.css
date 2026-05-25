@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Mochiy+Pop+One&display=swap');
+
+:root {
+  --bg: #F0F7FF;
+  --panel: #ffffff;
+  --primary: #1E88E5;
+  --secondary: #FF6B6B; /* 改為更可愛的粉紅/紅 */
+  --text: #2C3E50;
+  --border: #1E88E5;
+  --pixel-shadow: 5px 5px 0px #BBDEFB;
+}
+
+* {
+  box-sizing: border-box;
+  font-weight: normal !important; /* 強制移除所有粗體 */
+}
+
+/* 僅對圖片使用像素渲染，避免文字模糊 */
+img {
+  image-rendering: pixelated;
+}
+
+body {
+  margin: 0;
+  /* 加入微軟正黑體作為備選，確保在 Windows 上絕對清晰 */
+  font-family: 'ZCOOL KuaiLe', 'Mochiy Pop One', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  background: var(--bg);
+  color: #000000; /* 使用全黑增加對比度，減少模糊感 */
+  line-height: 1.5;
+  font-weight: normal;
+}
+
+
+/* 移除可能導致字體變虛的平滑化設定，讓系統渲染原始像素 */
+.app-layout {
+  display: block;
+  min-height: 100vh;
+  position: relative;
+}
+
+.full-bleed {
+  display: block !important;
+}
+
+.full-bleed .content-area {
+  padding: 0;
+  width: 100%;
+}
+
+.sidebar {
+  position: fixed;
+  left: -240px; /* 預設隱藏在左邊 */
+  top: 0;
+  width: 240px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 4px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: left 0.3s ease-in-out;
+  z-index: 2000;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-title {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 18px;
+  color: var(--primary);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 16px;
+  color: var(--text);
+  text-decoration: none;
+  border: 4px solid transparent;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: var(--primary);
+  color: white;
+  border-color: #0D47A1;
+  box-shadow: 4px 4px 0px #BBDEFB;
+  transform: translate(-2px, -2px);
+}
+
+.sidebar-toggle {
+  position: fixed;
+  left: 0;
+  top: 20px;
+  z-index: 2001;
+  background: var(--primary);
+  color: white;
+  border: 4px solid #0D47A1;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: left 0.3s ease-in-out;
+  box-shadow: 4px 4px 0px #BBDEFB;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.sidebar-toggle.open {
+  left: 240px;
+}
+
+.sidebar-toggle:hover {
+  background: #0D47A1;
+}
+
+.content-area {
+  padding: 30px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* 當導覽列開啟時，內容區塊往右推 (可選) */
+/* .content-area.sidebar-open {
+  margin-left: 240px;
+} */
+
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-container h1 {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 30px;
+  text-shadow: 3px 3px 0px #BBDEFB;
+}
+
+.home-page {
+  width: 100%;
+  height: 100vh;
+  display: block;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+.home-image-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.home-design-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 或者用 contain，視需求而定 */
+  display: block;
+}
+
+.people-container {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 60%; /* 放大人物高度比例 */
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* 讓人物不阻礙點擊 */
+}
+
+.people-image {
+  height: 100%;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* 讓 content-area 在首頁與健身頁時不要有 padding */
+.app-layout:has(.home-page) .content-area,
+.app-layout:has(.fitness-page) .content-area,
+.app-layout:has(.stretch-page) .content-area {
+  padding: 0;
+}
+
+.fitness-page, .stretch-page {
+  width: 100%;
+  height: 100vh;
+  display: block;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+/* 放大健身頁面與伸展頁面的人物 */
+.fitness-page .people-container,
+.stretch-page .people-container {
+  height: 85%; /* 比首頁的 60% 更大 */
+}
+
+/* 健身頁面專用的人物容器 */
+.character-wrapper {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 小紅點樣式 */
+.red-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #ff0000;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 10;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 紅點位置 - 通用 */
+.dot-arm-l, .dot-arm-r, .dot-abdomen, .dot-thigh-l, .dot-thigh-r {
+  /* 基礎樣式繼承 .red-dot */
+}
+
+/* 女生 (people.png) 位置微調 */
+.female .dot-arm-l { top: 50%; left: 43%; }
+.female .dot-arm-r { top: 50%; left: 56%; }
+.female .dot-abdomen { top: 60%; left: 49%; }
+.female .dot-thigh-l { top: 68%; left: 45.5%; }
+.female .dot-thigh-r { top: 68%; left: 53%; }
+
+/* 男生 (people2.png) 位置微調 */
+.male .dot-arm-l { top: 55%; left: 41.5%; }
+.male .dot-arm-r { top: 55%; left: 57%; }
+.male .dot-abdomen { top: 67%; left: 49%; }
+.male .dot-thigh-l { top: 77%; left: 45%; }
+.male .dot-thigh-r { top: 77%; left: 54%; }
+
+/* 懸浮視窗背景 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+/* 動作圖卡 */
+.exercise-card {
+  background: white;
+  border: 4px solid var(--border);
+  border-radius: 24px; /* 圓角邊框 */
+  padding: 30px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: var(--pixel-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 輪播樣式 */
+.carousel-card {
+  max-width: 500px;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 15px;
+}
+
+.carousel-btn {
+  background: var(--primary);
+  color: white;
+  border: 3px solid #0D47A1;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #BBDEFB;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.carousel-btn:hover {
+  background: #0D47A1;
+  transform: scale(1.1);
+}
+
+.exercise-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.exercise-image {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 16px;
+  image-rendering: pixelated;
+}
+
+.exercise-name {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin: 10px 0;
+}
+
+.return-button {
+  width: 100%;
+}
+
+.avatar-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.avatar-upload-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.avatar-icon, .avatar-image {
+  width: 120px;
+  height: 120px;
+  border: 4px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  background: #f0f7ff;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.avatar-upload-wrapper:hover .avatar-icon,
+.avatar-upload-wrapper:hover .avatar-image {
+  background: #e0eeff;
+  border-color: #0D47A1;
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(30, 136, 229, 0.8);
+  color: white;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 4px 0;
+  display: none;
+}
+
+.avatar-upload-wrapper:hover .avatar-overlay {
+  display: block;
+}
+
+.panel h2 {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+  border-bottom: 4px solid var(--primary);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* 橫向表單佈局 */
+.horizontal-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.horizontal-form label {
+  font-size: 1.2rem;
+}
+
+/* 縱向表單佈局 */
+.vertical-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+}
+
+.vertical-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.vertical-form button {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 4px solid var(--border);
+  border-radius: 8px; /* 加入一點微圓角增加可愛感，但保持像素厚重感 */
+  margin-top: 8px;
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  font-size: 1.2rem;
+  background: #fff;
+}
+
+button {
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  font-size: 1.2rem;
+  border: 4px solid #0D47A1;
+  border-radius: 8px;
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 4px 4px 0px #BBDEFB;
+}
+
+.secondary-button {
+  background: var(--secondary);
+  color: white;
+  border-color: #C0392B;
+  box-shadow: 4px 4px 0px #FFD2D2;
+}
+
+/* 像素風數據統計 */
+.horizontal-metrics {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #FFF5F5;
+  padding: 12px 20px;
+  border: 4px solid var(--secondary);
+  color: #C0392B;
+}
+
+.metric-item {
+  font-size: 1.4rem;
+}
+
+.chart-strip {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chart-strip .bar-chart {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* 像素風日曆樣式 */
+.calendar-container {
+  width: 100%;
+  border: 4px solid var(--border);
+  background: #fff;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: var(--primary);
+  color: white;
+  font-family: 'Mochiy Pop One', sans-serif;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 4px solid var(--border);
+}
+
+.calendar-day-label {
+  padding: 10px;
+  text-align: center;
+  background: #f0f7ff;
+  border-bottom: 2px solid var(--border);
+  border-right: 2px solid var(--border);
+  font-weight: normal;
+}
+
+.calendar-cell {
+  min-height: 100px;
+  padding: 8px;
+  border-right: 2px solid #e0eeff;
+  border-bottom: 2px solid #e0eeff;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calendar-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-cell.other-month {
+  background: #f9f9f9;
+  color: #ccc;
+}
+
+.calendar-date-num {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.calendar-events {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-tag {
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  border: 2px solid;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-tag.fitness {
+  background: #E3F2FD;
+  border-color: #2196F3;
+  color: #1976D2;
+}
+
+.event-tag.stretch {
+  background: #F3E5F5;
+  border-color: #9C27B0;
+  color: #7B1FA2;
+}
+
+.event-tag.yoga {
+  background: #E8F5E9;
+  border-color: #4CAF50;
+  color: #2E7D32;
+}
+
+.calendar-nav-btn {
+  background: white;
+  color: var(--primary);
+  border: 2px solid white;
+  padding: 5px 15px;
+  font-size: 1rem;
+}
+
+.calendar-nav-btn:hover {
+  background: #f0f7ff;
+}
+
+/* 垂直長條圖 */
+.bar-chart {
+  background: #ffffff;
+  border: 4px solid #BBDEFB;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  box-shadow: 4px 4px 0px #f0f7ff;
+}
+
+.chart-title {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.1rem;
+  color: var(--secondary);
+  margin-bottom: 15px;
+}
+
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex: 1;
+  padding: 10px 0;
+  gap: 10px;
+  border-bottom: 4px solid var(--border);
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bar-value-wrapper {
+  width: 100%;
+  background: #FFF5F5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.bar-fill {
+  width: 100%;
+  background: var(--primary);
+  border-top: 4px solid #0D47A1;
+}
+
+.bar-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* 商店頁面樣式 */
+.shop-page {
+  padding: 30px;
+}
+
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.shop-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.coin-display {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.5rem;
+  background: white;
+  padding: 10px 20px;
+  border: 4px solid #FFD700;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px #FFF9C4;
+}
+
+.cart-icon-btn {
+  background: white;
+  border: 4px solid var(--primary);
+  border-radius: 12px;
+  font-size: 2rem;
+  padding: 5px 15px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 4px 4px 0px #BBDEFB;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--secondary);
+  color: white;
+  font-size: 1rem;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.item-card {
+  background: white;
+  border: 4px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: var(--pixel-shadow);
+  transition: transform 0.2s;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+}
+
+.item-image-container {
+  width: 100%;
+  height: 180px;
+  background: #f8fbff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.item-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.item-name {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.item-price {
+  font-size: 1.3rem;
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.add-to-cart-btn {
+  padding: 8px 15px;
+  font-size: 1rem;
+}
+
+/* 購物車 Modal */
+.cart-modal {
+  width: 90%;
+  max-width: 600px;
+  background: white;
+  border: 4px solid var(--primary);
+  border-radius: 24px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 8px 8px 0px #BBDEFB;
+}
+
+.cart-items-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-right: 10px;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-bottom: 2px dashed #eee;
+}
+
+.cart-item-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.cart-item-name {
+  flex: 1;
+  font-size: 1.2rem;
+}
+
+.cart-item-price {
+  font-weight: bold;
+  color: #D4AF37;
+}
+
+.remove-btn {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 2px solid #C62828;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+}
+
+.cart-total {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 1.5rem;
+  text-align: right;
+  margin-top: 10px;
+  border-top: 4px solid var(--border);
+  padding-top: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.bar-text {
+  font-size: 0.9rem;
+  font-family: 'Mochiy Pop One', sans-serif;
+  position: absolute;
+  top: -25px;
+  width: 100%;
+  text-align: center;
+  color: var(--primary);
+}
+
+.status {
+  margin-top: 20px;
+  padding: 15px;
+  background: #E8F5E9;
+  border: 4px solid #4CAF50;
+  color: #2E7D32;
+  font-size: 1.2rem;
+}
+
+
+.status {
+  margin-top: 20px;
+  padding: 15px;
+  background: #E8F5E9;
+  border: 4px solid #4CAF50;
+  color: #2E7D32;
+  font-weight: bold;
+}

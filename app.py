@@ -81,11 +81,21 @@ if 'user' not in st.session_state:
 # --- 4. 側邊欄 ---
 with st.sidebar:
     st.markdown("### 🎮 運動選單")
-    choice = st.radio("前往分頁", ["個人頁面", "運動紀錄"])
+    choice = st.radio("前往分頁", ["首頁", "個人頁面", "運動紀錄"])
 
 # --- 5. 分頁邏輯 ---
 
-if choice == "個人頁面":
+if choice == "首頁":
+    st.markdown('<div class="section-header">像素運動療癒空間</div>', unsafe_allow_html=True)
+    st.markdown('<div class="profile-container" style="max-width: 1000px;">', unsafe_allow_html=True)
+    home_path = "assets/home.png"
+    if os.path.exists(home_path):
+        st.image(home_path, use_container_width=True)
+    else:
+        st.markdown("<p>歡迎來到像素運動療癒空間。</p>", unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+elif choice == "個人頁面":
     st.markdown('<div class="section-header">個人檔案</div>', unsafe_allow_html=True)
     # (個人頁面邏輯保持不變...)
     if not st.session_state.user["is_editing"]:
@@ -135,21 +145,29 @@ elif choice == "運動紀錄":
     
     # 判定狀態與建議
     if bmi < 18.5:
-        status = "體重過輕 (偏瘦)"
+        status = "體重過輕"
         color = "blue"
-        advice = "建議增加優質蛋白質與營養攝取，搭配規律健身增強肌肉。建議多從事「活力健身」中的肌力訓練。"
+        advice = "建議增加優質蛋白質與營養攝取，搭配規律健身增強肌肉。"
     elif 18.5 <= bmi < 24:
-        status = "正常範圍 (標準)"
+        status = "正常範圍"
         color = "green"
-        advice = "非常棒！您的體重處於標準範圍。請繼續保持均衡飲食與規律運動，可搭配「疼痛修復」放鬆身心。"
+        advice = "非常棒！您的體重處於標準範圍。請繼續保持均衡飲食與規律運動。"
     elif 24 <= bmi < 27:
-        status = "異常：過重 (超重)"
+        status = "過重"
         color = "orange"
-        advice = "您的體重稍高於標準，建議微調飲食並增加有氧運動量。可增加「活力健身」的頻率來消耗熱量。"
-    else:
-        status = "異常：肥胖"
+        advice = "您的體重稍高於標準，建議微調飲食並增加有氧運動量。"
+    elif 27 <= bmi < 30:
+        status = "輕度肥胖"
         color = "red"
-        advice = "目前體重已進入肥胖範圍，建議諮詢醫師或營養師，並以低強度的「疼痛修復」拉伸與漸進式健身開始改善。"
+        advice = "建議開始控制飲食熱量，並循序漸進增加運動強度。"
+    elif 30 <= bmi < 35:
+        status = "中度肥胖"
+        color = "red"
+        advice = "建議諮詢專業營養師，並建立長期的運動習慣。"
+    else:
+        status = "重度肥胖"
+        color = "red"
+        advice = "建議尋求醫療協助，制定全方位的減重計畫。"
 
     with col_btn:
         st.write("") # 間隔

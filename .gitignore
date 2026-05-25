@@ -1,0 +1,11 @@
+venv/
+backend/venv/
+node_modules/
+frontend/node_modules/
+__pycache__/
+backend/app/__pycache__/
+dist/
+frontend/dist/
+.env
+.streamlit/
+*.pyc
